@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Pre-commit configuration for Passglass (https://pre-commit.com)
+# Install locally via: `pre-commit install`
+
+minimum_pre_commit_version: "3.2.0"
+default_install_hook_types:
+  - pre-commit
+default_stages:
+  - pre-commit
+fail_fast: false
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: ["--markdown-linebreak-ext=md"]
+
+  - repo: local
+    hooks:
+      - id: passglass-hygiene
+        name: Repository hygiene & policy gate
+        entry: env PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin node --experimental-strip-types scripts/check-hygiene.ts
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: passglass-typecheck
+        name: TypeScript strict typecheck (tsc --noEmit)
+        entry: env PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin npm run typecheck
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: passglass-lint
+        name: Strictest ESLint type-checked rules
+        entry: env PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin npx eslint --flag unstable_native_nodejs_ts_config .
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: passglass-doc-coverage
+        name: 100% AST TSDoc & SPDX documentation gate
+        entry: env PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin npm run check:docs
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: passglass-test-coverage
+        name: 100% function/line/branch/statement Vitest gate
+        entry: env PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin npm run test:coverage
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: passglass-vite-build
+        name: Vite 8 (Rolldown) static production build
+        entry: env PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin npm run build
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: readme-coverage-shields
+        name: Update '% doc coverage' and '% test coverage' shields in README.md
+        entry: env PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin npm run shields
+        language: system
+        pass_filenames: false
+        always_run: true

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+node_modules
+dist
+coverage
+build-from-debian
+build-from-alpine
+build-from-debian-prod
+build-from-alpine-prod
+.git

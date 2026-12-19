@@ -1,0 +1,33 @@
+{
+  "name": "passglass",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-server WebAssembly compiler explorer and source-to-ASM step-through debugger for coblang (COBOL), rook (R), and olang (OCaml).",
+  "type": "module",
+  "license": "Apache-2.0 WITH LLVM-exception",
+  "dependencies": {},
+  "scripts": {
+    "dev": "vite",
+    "build:wasm": "./scripts/build-wasm.sh",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config . && node --experimental-strip-types scripts/check-hygiene.ts",
+    "check:docs": "node --experimental-strip-types scripts/check-doc-coverage.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "shields": "node --experimental-strip-types scripts/update-readme-shields.ts",
+    "check": "npm run lint && npm run typecheck && npm run check:docs && npm run test:coverage && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.15.0",
+    "@vitest/coverage-istanbul": "^4.0.0",
+    "eslint": "^9.39.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.46.0",
+    "vite": "^8.0.0",
+    "vitest": "^4.0.0"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "abiVersion": 1,
+  "generatedAt": "2026-12-19T10:47:29.710Z",
+  "compilers": {
+    "rook": {
+      "language": "rook",
+      "crateName": "rook-wasm",
+      "wasmFile": "rook_wasm.wasm",
+      "url": "/wasm/rook_wasm.wasm",
+      "abiVersion": 1,
+      "version": "0.0.1",
+      "gitCommit": "5858e960b19d09ec3aa70b6cce93c98ae2d131af",
+      "byteLength": 4893860,
+      "gzipByteLength": 1866090,
+      "sha256": "2b41b06e9fdf0470e88092be2a2645dfd7704066b95d0b079d341011594e9b48"
+    },
+    "olang": {
+      "language": "olang",
+      "crateName": "olang-frontend-wasm",
+      "wasmFile": "olang_frontend_wasm.wasm",
+      "url": "/wasm/olang_frontend_wasm.wasm",
+      "abiVersion": 1,
+      "version": "0.0.2",
+      "gitCommit": "42f119833ed8a0a8044feb36068ae6bc544d42e8",
+      "byteLength": 2455362,
+      "gzipByteLength": 947073,
+      "sha256": "55eb910e982ff230246ef73c83afa5991b79505737f1726d6eb743d06f8fe96c"
+    },
+    "coblang": {
+      "language": "coblang",
+      "crateName": "coblang-wasm",
+      "wasmFile": "coblang_wasm.wasm",
+      "url": "/wasm/coblang_wasm.wasm",
+      "abiVersion": 1,
+      "version": "0.0.2",
+      "gitCommit": "5eb1bef3c68c697a01e0a332ea5da4c8fea7fa07",
+      "byteLength": 1995390,
+      "gzipByteLength": 829441,
+      "sha256": "b8476effd487a4c521e53efe39aa2650e626b6d296ae35ac3db289ad9b5628fc"
+    }
+  }
+}
